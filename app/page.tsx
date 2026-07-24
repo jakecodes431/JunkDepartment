@@ -10,7 +10,6 @@ import {
   Building2,
   ArrowRight,
   Recycle,
-  Star,
   MessageSquare,
   Clock,
   Phone,
@@ -81,16 +80,8 @@ export default function Home() {
         <div className="relative max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center py-16 sm:py-24 lg:py-32">
           {/* Left: hook */}
           <div className="text-center lg:text-left">
-            <span
-              className="fade-up glass-dark backdrop-blur-md inline-flex items-center gap-2 px-4 py-2 text-white text-xs font-display font-semibold tracking-[0.08em] uppercase rounded-full"
-              style={{ animationDelay: "0ms" }}
-            >
-              <Star size={13} className="fill-jd-gold-light text-jd-gold-light" />{" "}
-              Fox Valley&apos;s Up-and-Coming Junk Removal Crew
-            </span>
-
             <h1
-              className="fade-up mt-6 font-display font-semibold text-white leading-[1.05] tracking-tight text-[clamp(2.4rem,1.3rem+5.5vw,4.25rem)]"
+              className="fade-up font-display font-semibold text-white leading-[1.05] tracking-tight text-[clamp(2.4rem,1.3rem+5.5vw,4.25rem)]"
               style={{ animationDelay: "120ms" }}
             >
               Junk Removal in {SITE.city},{" "}
