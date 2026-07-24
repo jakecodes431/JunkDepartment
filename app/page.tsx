@@ -23,6 +23,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
+import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { TrustBar } from "@/components/ui/TrustBar";
 import { ServiceAreaMap } from "@/components/ui/ServiceAreaMap";
 import { Tiers } from "@/components/ui/Tiers";
@@ -398,36 +399,18 @@ export default function Home() {
           with us actually looks like.
         </p>
         <div className="mt-12 sm:mt-16 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Real before/after: furniture removal */}
+          {/* Real before/after: furniture removal — drag the divider */}
           <div className="reveal lift card-radius overflow-hidden card-shadow bg-white border border-jd-line/60 flex flex-col">
-            <div className="grid grid-cols-2 flex-1">
-              <div className="relative aspect-[3/4] h-full">
-                <Image
-                  src="/images/jobs/furniture-removal-before.jpeg"
-                  alt="Room with a large glass desk before Junk Dept. furniture removal"
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 17vw, 50vw"
-                />
-                <span className="absolute bottom-2 left-2 rounded-full bg-jd-forest-deep/85 text-white text-[11px] font-display font-semibold px-2.5 py-1">
-                  Before
-                </span>
-              </div>
-              <div className="relative aspect-[3/4] h-full">
-                <Image
-                  src="/images/jobs/furniture-removal-after.jpeg"
-                  alt="The same room completely cleared after Junk Dept. hauled the furniture"
-                  fill
-                  className="object-cover"
-                  sizes="(min-width: 1024px) 17vw, 50vw"
-                />
-                <span className="absolute bottom-2 left-2 rounded-full bg-jd-gold text-jd-forest-deep text-[11px] font-display font-semibold px-2.5 py-1">
-                  After
-                </span>
-              </div>
-            </div>
+            <BeforeAfterSlider
+              beforeSrc="/images/jobs/furniture-removal-before.jpeg"
+              beforeAlt="Room with a large glass desk before Junk Dept. furniture removal"
+              afterSrc="/images/jobs/furniture-removal-after.jpeg"
+              afterAlt="The same room completely cleared after Junk Dept. hauled the furniture"
+              className="flex-1 min-h-[240px]"
+              sizes="(min-width: 1024px) 33vw, 100vw"
+            />
             <p className="px-5 py-4 font-display font-semibold text-jd-forest text-sm">
-              Furniture removal — gone in one visit
+              Furniture removal — drag to compare
             </p>
           </div>
 
