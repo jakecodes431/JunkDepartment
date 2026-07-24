@@ -110,12 +110,12 @@ export function Navbar() {
       );
     });
 
-  const hamburger = (onDark: boolean) => (
+  const hamburger = (onDark: boolean, controls: string) => (
     <button
       type="button"
-      aria-label={menuOpen ? "Close menu" : "Open menu"}
+      aria-label={menuOpen ? "Collapse menu" : "Open menu"}
       aria-expanded={menuOpen}
-      aria-controls="mobile-menu"
+      aria-controls={controls}
       className={clsx(
         "lg:hidden p-2 -mr-2 min-h-[44px] min-w-[44px] flex items-center justify-center",
         onDark ? "text-white" : "text-jd-forest"
@@ -124,6 +124,77 @@ export function Navbar() {
     >
       {menuOpen ? <X size={28} /> : <Menu size={28} />}
     </button>
+  );
+
+  /* Expanding mobile dropdown — lives INSIDE each header bar, so opening it
+     grows the bar itself (grid-rows 0fr→1fr + fade) instead of taking over
+     the screen. The hamburger in the top right flips to an X. */
+  const mobilePanel = (onDark: boolean, id: string) => (
+    <div
+      id={id}
+      className={clsx(
+        "lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+        menuOpen
+          ? "grid-rows-[1fr] opacity-100"
+          : "grid-rows-[0fr] opacity-0 pointer-events-none"
+      )}
+    >
+      <div className="overflow-hidden">
+        <ul
+          className={clsx(
+            "pt-2 pb-4 border-t",
+            onDark
+              ? "px-5 border-white/10"
+              : "max-w-7xl mx-auto px-4 sm:px-6 border-jd-line/60"
+          )}
+        >
+          {headerLinks.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setMenuOpen(false)}
+                tabIndex={menuOpen ? undefined : -1}
+                className={clsx(
+                  "flex items-center min-h-[44px] font-display font-semibold text-base",
+                  isActive(link.href)
+                    ? onDark
+                      ? "text-jd-gold-light"
+                      : "text-jd-gold-ink"
+                    : onDark
+                      ? "text-white/90"
+                      : "text-jd-forest"
+                )}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li className="mt-3 flex flex-col gap-2.5">
+            <button
+              type="button"
+              tabIndex={menuOpen ? undefined : -1}
+              onClick={() => {
+                setMenuOpen(false);
+                openBooking();
+              }}
+              className="btn-primary w-full min-h-[48px] text-sm"
+            >
+              Get a Free Quote
+            </button>
+            <a
+              href={telHref}
+              tabIndex={menuOpen ? undefined : -1}
+              className={clsx(
+                "w-full min-h-[48px] text-sm",
+                onDark ? "btn-outline" : "btn-outline-dark"
+              )}
+            >
+              <Phone size={16} /> {SITE.phone}
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
   );
 
   return (
@@ -197,8 +268,9 @@ export function Navbar() {
             Free Quote
           </button>
 
-          {hamburger(false)}
+          {hamburger(false, "header-menu")}
         </nav>
+        {mobilePanel(false, "header-menu")}
       </header>
 
       {/* ---- Floating pill: appears after scrolling past the header ---- */}
@@ -208,111 +280,44 @@ export function Navbar() {
           aria-label="Floating navigation"
           aria-hidden={!pill}
           style={{ opacity: 0, visibility: "hidden", transform: "translateY(-16px)" }}
-          className="glass-dark-solid pointer-events-auto max-w-5xl mx-auto h-14 sm:h-16 pl-5 pr-2.5 sm:pl-7 sm:pr-3 rounded-full flex items-center justify-between gap-4"
+          className={clsx(
+            "glass-dark-solid pointer-events-auto max-w-5xl mx-auto overflow-hidden transition-[border-radius] duration-300 ease-out",
+            menuOpen ? "rounded-[1.35rem]" : "rounded-full"
+          )}
         >
-          <Link
-            href="/#top"
-            className="flex items-center shrink-0"
-            aria-label="Junk Dept. home"
-          >
-            <Image
-              src="/logos/JUNKDEPT-WHITE.png"
-              alt="Junk Dept."
-              width={160}
-              height={40}
-              className="h-6 sm:h-7 w-auto"
-            />
-          </Link>
-
-          <ul className="hidden lg:flex items-center gap-6">
-            {desktopLinks(true)}
-          </ul>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={openBooking}
-              className="btn-primary rounded-full text-xs px-4 py-2 min-h-[40px] lg:text-sm lg:px-5 lg:py-2.5"
-            >
-              <span className="lg:hidden">Quote</span>
-              <span className="hidden lg:inline">Free Quote</span>
-            </button>
-            {hamburger(true)}
-          </div>
-        </nav>
-      </div>
-
-      {/* ---- Mobile overlay ---- */}
-      {menuOpen && (
-        <div
-          id="mobile-menu"
-          className="fixed inset-0 z-[100] glass-light backdrop-blur-lg backdrop-saturate-150 flex flex-col"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="flex items-center justify-between px-4 sm:px-6 h-16 sm:h-20 border-b border-jd-line/60">
+          <div className="h-14 sm:h-16 pl-5 pr-2.5 sm:pl-7 sm:pr-3 flex items-center justify-between gap-4">
             <Link
               href="/#top"
-              onClick={() => setMenuOpen(false)}
+              className="flex items-center shrink-0"
               aria-label="Junk Dept. home"
             >
               <Image
-                src="/logos/JUNKDEPT-BLACK.png"
+                src="/logos/JUNKDEPT-WHITE.png"
                 alt="Junk Dept."
                 width={160}
                 height={40}
-                className="h-7 sm:h-9 w-auto"
+                className="h-6 sm:h-7 w-auto"
               />
             </Link>
-            <button
-              type="button"
-              aria-label="Close menu"
-              className="text-jd-forest p-2 -mr-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-              onClick={() => setMenuOpen(false)}
-            >
-              <X size={28} />
-            </button>
-          </div>
 
-          <ul className="flex-1 overflow-y-auto flex flex-col justify-center gap-1 px-6 py-8">
-            {headerLinks.map((link, i) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className={clsx(
-                    "overlay-link font-display font-semibold text-2xl sm:text-3xl block py-3 border-b border-jd-line/50",
-                    isActive(link.href) ? "text-jd-gold-ink" : "text-jd-forest"
-                  )}
-                  style={{ animationDelay: `${i * 60}ms` }}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li className="mt-6 flex flex-col gap-3">
+            <ul className="hidden lg:flex items-center gap-6">
+              {desktopLinks(true)}
+            </ul>
+
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  openBooking();
-                }}
-                className="overlay-link btn-primary w-full min-h-[52px]"
-                style={{ animationDelay: `${NAV_LINKS.length * 60}ms` }}
+                onClick={openBooking}
+                className="hidden lg:inline-flex btn-primary text-sm px-5 py-2.5"
               >
-                Get a Free Quote
+                Free Quote
               </button>
-              <a
-                href={telHref}
-                className="overlay-link btn-outline-dark w-full min-h-[52px]"
-                style={{ animationDelay: `${(NAV_LINKS.length + 1) * 60}ms` }}
-              >
-                <Phone size={16} /> {SITE.phone}
-              </a>
-            </li>
-          </ul>
-        </div>
-      )}
+              {hamburger(true, "pill-menu")}
+            </div>
+          </div>
+          {mobilePanel(true, "pill-menu")}
+        </nav>
+      </div>
     </>
   );
 }
