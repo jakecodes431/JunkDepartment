@@ -16,12 +16,11 @@ import {
   Phone,
   Mail,
   MapPin,
-  ShieldCheck,
 } from "lucide-react";
 import { BookCTA } from "@/components/ui/BookCTA";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { CTABanner } from "@/components/ui/CTABanner";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
+import { HeroRotator } from "@/components/ui/HeroRotator";
 import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { TrustBar } from "@/components/ui/TrustBar";
@@ -128,37 +127,39 @@ export default function Home() {
               </Link>
             </div>
 
-            <div
-              className="fade-up mt-8 flex flex-wrap gap-2.5 justify-center lg:justify-start"
-              style={{ animationDelay: "480ms" }}
-            >
-              <a
-                href={telHref}
-                className="glass-dark backdrop-blur-md rounded-full px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 text-white/90 text-sm hover:text-jd-gold-light transition-colors"
-              >
-                <Phone size={14} className="text-jd-gold-light" aria-hidden />
-                {SITE.phone}
-              </a>
-              <span className="glass-dark backdrop-blur-md rounded-full px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 text-white/90 text-sm">
-                <ShieldCheck size={14} className="text-jd-gold-light" aria-hidden />
-                Licensed &amp; Insured
-              </span>
-              <span className="glass-dark backdrop-blur-md rounded-full px-4 py-2.5 min-h-[44px] inline-flex items-center gap-2 text-white/90 text-sm">
-                <MapPin size={14} className="text-jd-gold-light" aria-hidden />
-                {SITE.city}
-              </span>
-            </div>
           </div>
 
-          {/* Right: hero image slot — glass device frame, ready for the
-              wrapped-F350 render */}
+          {/* Right: hero image slot — glass device frame. Rotating real job
+              photos until the wrapped-F350 render is final. */}
           <div className="fade-up" style={{ animationDelay: "300ms" }}>
             <div className="glass-dark backdrop-blur-xl backdrop-saturate-150 rounded-[2rem] p-2 sm:p-2.5">
-              <ImagePlaceholder
-                label="Truck & Crew"
-                hint="Hero shot: the crew + truck on a job"
-                aspect="aspect-[4/3]"
-                className="rounded-[1.6rem] overflow-hidden"
+              <HeroRotator
+                images={[
+                  {
+                    src: "/images/jobs/workshop-cleanout-before.jpeg",
+                    alt: "Cluttered workshop garage before a Junk Dept. cleanout",
+                  },
+                  {
+                    src: "/images/jobs/basement-cleanout-before.jpeg",
+                    alt: "Basement corner stacked with bags and boxes before pickup",
+                  },
+                  {
+                    src: "/images/jobs/construction-debris-removal.jpeg",
+                    alt: "Construction debris pile of brick and rubble ready for removal",
+                  },
+                  {
+                    src: "/images/jobs/garage-storage-cleanout.jpeg",
+                    alt: "Garage storage wall lined with bins and boxes before a cleanout",
+                  },
+                  {
+                    src: "/images/jobs/debris-pile-removal.jpeg",
+                    alt: "Large demolition debris pile being cleared from a yard",
+                  },
+                  {
+                    src: "/images/jobs/basement-corner-cleanout.jpeg",
+                    alt: "Basement staircase corner filled with bags before a cleanout",
+                  },
+                ]}
               />
             </div>
           </div>
