@@ -2,60 +2,92 @@
 
 /* ---------------------------------------------------------------------
    Junk Dept. — Brand Tokens (Tailwind v4 @theme)
+
+   Junk Dept's own brand palette — forest green, gold, cream — applied to the
+   light, card-based layout taken from the reference design. The reference's
+   navy/electric-green is NOT used anywhere.
+
+   Token names are `jd-*` on purpose — the old `brand-*` names are gone, so any
+   stale class fails loudly instead of silently rendering the wrong colour.
    --------------------------------------------------------------------- */
 @theme {
-  /* Forest green */
-  --color-brand-green: #1c4a2a;
-  --color-brand-green-dark: #122e1a;
-  --color-brand-green-light: #2a6040;
+  /* Forest green — headings, dark bands, footer */
+  --color-jd-forest: #1c4a2a;
+  --color-jd-forest-deep: #122e1a;
+  --color-jd-forest-soft: #2a6040;
 
-  /* Gold */
-  --color-brand-gold: #c49a35;
-  --color-brand-gold-light: #d4ad55;
-  --color-brand-gold-dark: #a07a20;
+  /* Gold — CTA fills, accents, numerals.
+     `gold` / `gold-dark` are fills. `gold-ink` is the text-safe shade on LIGHT
+     surfaces (#c49a35 as small text on white is only 2.6:1; gold-ink clears
+     6:1). `gold-light` is the accent on DARK bands (#c49a35 on --jd-forest is
+     only 3.9:1; gold-light clears 4.8:1). */
+  --color-jd-gold: #c49a35;
+  --color-jd-gold-light: #d4ad55;
+  --color-jd-gold-dark: #a07a20;
+  --color-jd-gold-ink: #7d5e13;
+  --color-jd-gold-wash: #f7efdc;
 
-  /* Neutrals */
-  --color-brand-cream: #f5f0e8;
-  --color-brand-charcoal: #1a1a1a;
-  --color-brand-ash: #3d3d3d;
-  --color-brand-mist: #8a8a7a;
+  /* Neutrals — warmed to sit with the cream, not the old blue-greys */
+  --color-jd-ink: #1a1a1a;
+  --color-jd-slate: #4a4a42;
+  --color-jd-steel: #6b6b5c;
+  --color-jd-line: #e2dbcc;
+  --color-jd-cream: #f5f0e8;
 
-  /* Type families (wired up via next/font in layout.tsx).
-     Inter stands in for SF Pro Display; -apple-system pulls real SF Pro on
-     Apple devices, then falls back to Inter everywhere else. */
-  --font-display: var(--font-inter), -apple-system, "SF Pro Display", BlinkMacSystemFont, system-ui, sans-serif;
-  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  /* Poppins carries both display and body roles (300 body / 600 headings). */
+  --font-display: var(--font-poppins), system-ui, sans-serif;
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
 }
 
 /* ---------------------------------------------------------------------
    Base
    --------------------------------------------------------------------- */
-html {
-  scroll-behavior: smooth;
-  background-color: #1a1a1a;
-}
+/* Kept inside @layer base so utility classes (text-white, text-jd-gold, …)
+   still win on headings. Unlayered rules would beat every Tailwind layer. */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+  }
 
-body {
-  background-color: var(--color-brand-charcoal);
-  color: var(--color-brand-cream);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
+  body {
+    background-color: #ffffff;
+    color: var(--color-jd-ink);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-}
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-jd-forest);
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--color-brand-gold);
-  outline-offset: 2px;
-  border-radius: 4px;
+  /* Tailwind v4's preflight leaves buttons with the default arrow cursor;
+     every interactive control here should invite the click. */
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-jd-gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background: var(--color-jd-gold);
+    color: var(--color-jd-forest-deep);
+  }
 }
 
 /* ---------------------------------------------------------------------
-   Reusable button utilities
+   Buttons — gold fill / forest / outline, 8px radius, sentence case
    --------------------------------------------------------------------- */
 @layer components {
   .btn-primary {
@@ -63,119 +95,472 @@ h1, h2, h3, h4, h5, h6 {
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: var(--color-brand-gold);
-    color: var(--color-brand-green-dark);
     font-family: var(--font-display);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
-    border-radius: 2px;
-    transition: background-color 200ms ease, transform 200ms ease;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    padding: 0.875rem 1.75rem;
+    border-radius: 8px;
+    background-color: var(--color-jd-gold);
+    border: 2px solid var(--color-jd-gold-dark);
+    /* Forest-DEEP on gold — the brand's original button pairing, 5.6:1.
+       Plain --jd-forest is only 3.89:1 here, and white would be 2.6:1. */
+    color: var(--color-jd-forest-deep);
+    transition:
+      background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary:hover {
-    background-color: var(--color-brand-gold-light);
-    transform: translateY(-1px);
+    background-color: var(--color-jd-gold-dark);
+    color: var(--color-jd-forest-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px -8px rgba(196, 154, 53, 0.5);
   }
 
+  /* Outlined gold — sits on photos and dark bands */
   .btn-outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: transparent;
-    color: var(--color-brand-gold);
-    border: 2px solid var(--color-brand-gold);
     font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: calc(0.75rem - 2px) calc(1.5rem - 2px);
-    font-size: 0.875rem;
-    border-radius: 2px;
-    transition: background-color 200ms ease, color 200ms ease;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    padding: 0.875rem 1.75rem;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--color-jd-gold);
+    color: #ffffff;
+    transition: background-color 200ms ease, transform 200ms ease;
   }
   .btn-outline:hover {
-    background-color: var(--color-brand-gold);
-    color: var(--color-brand-green-dark);
+    background-color: var(--color-jd-gold);
+    color: var(--color-jd-forest-deep);
+    transform: translateY(-2px);
   }
 
+  /* Solid forest — secondary action on light surfaces */
   .btn-dark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: var(--color-brand-green-dark);
-    color: var(--color-brand-cream);
     font-family: var(--font-display);
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
-    border-radius: 2px;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    padding: 0.875rem 1.75rem;
+    border-radius: 8px;
+    background-color: var(--color-jd-forest);
+    border: 2px solid var(--color-jd-forest);
+    color: #ffffff;
     transition: background-color 200ms ease, transform 200ms ease;
   }
   .btn-dark:hover {
-    background-color: var(--color-brand-green);
-    transform: translateY(-1px);
+    background-color: var(--color-jd-forest-deep);
+    transform: translateY(-2px);
   }
 
+  /* Outlined forest — quiet action on light surfaces */
   .btn-outline-dark {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    background-color: transparent;
-    color: var(--color-brand-green-dark);
-    border: 2px solid var(--color-brand-green-dark);
     font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: calc(0.75rem - 2px) calc(1.5rem - 2px);
-    font-size: 0.875rem;
-    border-radius: 2px;
-    transition: background-color 200ms ease, color 200ms ease;
+    font-weight: 600;
+    font-size: 1rem;
+    line-height: 1.2;
+    padding: 0.875rem 1.75rem;
+    border-radius: 8px;
+    background-color: transparent;
+    border: 2px solid var(--color-jd-forest);
+    color: var(--color-jd-forest);
+    transition: background-color 200ms ease, color 200ms ease,
+      transform 200ms ease;
   }
   .btn-outline-dark:hover {
-    background-color: var(--color-brand-green-dark);
-    color: var(--color-brand-cream);
+    background-color: var(--color-jd-forest);
+    color: #ffffff;
+    transform: translateY(-2px);
   }
 }
 
 /* ---------------------------------------------------------------------
-   Decorative dividers
+   Signature shapes
+
+   The reference design leans on one oversized asymmetric corner (≈4em) on
+   image frames. `.corner-br` / `.corner-bl` reproduce it; the rest of the
+   corners stay at the 20px card radius.
    --------------------------------------------------------------------- */
-.section-divider {
-  position: relative;
-  height: 4px;
-  width: 100%;
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--color-brand-gold) 0,
-    var(--color-brand-gold) 8px,
-    transparent 8px,
-    transparent 16px
+.card-radius {
+  border-radius: 20px;
+}
+.corner-br {
+  border-radius: 20px 20px 4rem 20px;
+}
+.corner-bl {
+  border-radius: 20px 20px 20px 4rem;
+}
+.corner-tr {
+  border-radius: 20px 4rem 20px 20px;
+}
+
+/* Soft elevation used on white cards over the cream background. */
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(28, 74, 42, 0.04),
+    0 12px 32px -12px rgba(28, 74, 42, 0.18);
+}
+.card-shadow-hover {
+  transition: box-shadow 250ms ease, transform 250ms ease;
+}
+.card-shadow-hover:hover {
+  box-shadow: 0 2px 4px rgba(28, 74, 42, 0.06),
+    0 22px 48px -16px rgba(28, 74, 42, 0.3);
+  transform: translateY(-4px);
+}
+
+/* Hero scrim: dark at the top so the sticky header stays legible over photo. */
+.hero-scrim {
+  background-image: linear-gradient(
+    180deg,
+    rgba(7, 7, 7, 0.82) 0%,
+    rgba(7, 7, 7, 0.55) 45%,
+    rgba(7, 7, 7, 0.7) 100%
   );
-  opacity: 0.6;
 }
 
-.footer-diagonal {
-  height: 48px;
-  background-color: var(--color-brand-green);
-  clip-path: polygon(0 0, 100% 60%, 100% 100%, 0 100%);
-}
-
-.bg-grain::before {
+/* Thin gold rule used under section eyebrows. */
+.eyebrow-rule::after {
   content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-  opacity: 0.08;
-  pointer-events: none;
-  mix-blend-mode: overlay;
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--color-jd-gold);
+  margin-top: 0.75rem;
+}
+.eyebrow-rule.is-centered::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------------------------------------------------------------------
+   Jobber Work Request embed
+
+   Jobber's snippet sizes the iframe purely from a postMessage the embedded
+   form sends. In practice the form posts one early "40px" and then goes
+   quiet, which collapses the booking form to a sliver. `min-height` beats a
+   smaller inline `height`, so this sets a usable floor while still letting
+   Jobber grow the frame when it does post a larger value.
+
+   Tune the floor if the form ever gets clipped mid-flow — the iframe is
+   overflow:hidden, so too small clips rather than scrolls.
+   --------------------------------------------------------------------- */
+iframe.jobber-work-request,
+.jobber-inline-work-request {
+  /* Floor sized for the compact first step (zip code, ~300px of content).
+     Jobber's snippet raises the inline height per step via postMessage, so
+     bigger steps (service details, contact info) grow past this on their
+     own — the floor only absorbs the bogus early "40px" message. */
+  min-height: 340px;
+  transition: height 260ms ease, min-height 260ms ease;
+}
+
+/* ---------------------------------------------------------------------
+   Glass surfaces — the site-wide "frosted glass" treatment.
+
+   glass-dark  : floating/overlay chrome on a dark tint (nav pill)
+   glass-light : light panels floating over content (modals, sheets)
+
+   The recipe: translucent tinted fill + a faint top-light gradient,
+   heavy backdrop blur with saturation boost (keeps colors behind the
+   glass rich instead of gray), hairline border, and an inset top
+   highlight that sells the "polished edge" of real glass.
+   --------------------------------------------------------------------- */
+.glass-dark {
+  /* Rich dark-green glass: a saturated blend of forest + forest-deep at
+     ~68% opacity. Dark enough to read as the brand green over any content,
+     translucent enough to stay glassy; the top-light gradient is the gloss. */
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0) 100%),
+    color-mix(
+      in srgb,
+      color-mix(in srgb, var(--color-jd-forest) 45%, var(--color-jd-forest-deep)) 68%,
+      transparent
+    );
+  /* Pair with Tailwind's backdrop-blur-* + backdrop-saturate-* utilities on
+     the element — the compiler drops raw backdrop-filter written here. */
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 40px rgba(18, 46, 26, 0.35),
+    0 2px 10px rgba(18, 46, 26, 0.25);
+}
+
+/* Solid sibling of glass-dark — same gloss, border, and shadows, but a
+   fully opaque rich green fill (the floating pill uses this; nothing shows
+   through, so no backdrop blur needed). */
+.glass-dark-solid {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.02) 48%, rgba(255, 255, 255, 0) 100%),
+    color-mix(in srgb, var(--color-jd-forest) 45%, var(--color-jd-forest-deep));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 10px 40px rgba(18, 46, 26, 0.35),
+    0 2px 10px rgba(18, 46, 26, 0.25);
+}
+
+.glass-light {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.15) 60%),
+    rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 18px 50px rgba(18, 46, 26, 0.22),
+    0 3px 12px rgba(18, 46, 26, 0.12);
+}
+
+/* ---------------------------------------------------------------------
+   Site scrollbar — brand-green thumb on the page itself.
+   Chromium gets the fully styled version; the @supports block hands
+   Firefox (no ::-webkit-scrollbar) the standard two-color equivalent.
+   --------------------------------------------------------------------- */
+html::-webkit-scrollbar {
+  width: 12px;
+}
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+html::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    var(--color-jd-forest-soft),
+    var(--color-jd-forest)
+  );
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+html::-webkit-scrollbar-thumb:hover {
+  background: var(--color-jd-forest);
+  border-width: 2px;
+  background-clip: padding-box;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-jd-forest) transparent;
+  }
+}
+
+/* Scrollable but chromeless — no visible bar (booking modal panel). */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Slim glass scrollbar for scrollable panels (booking modal, sheets). */
+.styled-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-jd-forest) 35%, transparent) transparent;
+}
+.styled-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.styled-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: 14px;
+}
+.styled-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--color-jd-forest) 30%, transparent);
+  border-radius: 9999px;
+}
+.styled-scroll::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--color-jd-forest) 50%, transparent);
+}
+
+/* ---------------------------------------------------------------------
+   Luxury design language — shared vocabulary for the whole site.
+   Everything moves on the same 480ms ease-out-quint curve as the
+   floating header, so the site feels like one object.
+   --------------------------------------------------------------------- */
+
+/* Gold icon medallion — the circular icon treatment from the service-area
+   chips, promoted to a site-wide element. Light + dark variants. */
+.medallion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0) 60%),
+    var(--color-jd-gold-wash);
+  border: 1px solid color-mix(in srgb, var(--color-jd-gold) 45%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 14px rgba(196, 154, 53, 0.18);
+  color: var(--color-jd-gold-ink);
+}
+.medallion-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 55%),
+    color-mix(in srgb, var(--color-jd-gold) 22%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-jd-gold-light) 55%, transparent);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 4px 16px rgba(0, 0, 0, 0.25);
+  color: var(--color-jd-gold-light);
+}
+
+/* Gold hairline — luxury divider. Use as a standalone <div>. */
+.gold-rule {
+  height: 1px;
+  border: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-jd-gold) 55%, transparent) 20%,
+    color-mix(in srgb, var(--color-jd-gold) 55%, transparent) 80%,
+    transparent
+  );
+}
+
+/* Card hover lift — one standard elevation change everywhere. */
+.lift {
+  transition:
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.lift:hover {
+  transform: translateY(-5px);
+  box-shadow:
+    0 24px 48px -16px rgba(18, 46, 26, 0.22),
+    0 6px 16px -8px rgba(18, 46, 26, 0.12);
+}
+/* Touch devices get press feedback instead of hover lift. */
+@media (hover: none) {
+  .lift:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .lift:active {
+    transform: scale(0.985);
+    transition-duration: 160ms;
+  }
+}
+
+/* Section washes — depth instead of flat fills. */
+.wash-light {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(196, 154, 53, 0.07), transparent 60%),
+    radial-gradient(50rem 28rem at 0% 110%, rgba(28, 74, 42, 0.06), transparent 55%);
+}
+.wash-cream {
+  background-color: var(--color-jd-cream);
+  background-image:
+    radial-gradient(55rem 30rem at 100% 0%, rgba(196, 154, 53, 0.1), transparent 55%),
+    radial-gradient(45rem 26rem at -5% 100%, rgba(28, 74, 42, 0.07), transparent 50%);
+}
+.wash-dark {
+  background-color: var(--color-jd-forest-deep);
+  background-image:
+    radial-gradient(55rem 32rem at 20% 0%, rgba(42, 96, 64, 0.5), transparent 60%),
+    radial-gradient(50rem 30rem at 90% 100%, rgba(196, 154, 53, 0.13), transparent 55%);
+}
+
+/* Scroll reveal — sections drift up as they enter the viewport.
+   Uses CSS scroll-driven animations (Chromium); browsers without
+   animation-timeline simply render content visible. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up 1ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .fade-up,
+  .float-enter,
+  .float-exit,
+  .modal-panel-in,
+  .modal-backdrop-in {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+  }
+  .lift,
+  .lift:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Smooth show/hide for floating chrome. Asymmetric on purpose:
+   - enter: long ease-out-quint — drops in fast, lands gently
+   - exit: short accelerate — fades away in one clean motion (a slow exit
+     curve lingers at ~5% opacity and reads as "stuck")
+   The element carries float-enter while shown and float-exit while hidden;
+   CSS uses the destination state's transition, so each direction gets its
+   own timing. Visibility flips exactly when the exit fade completes. */
+/* NOTE: Tailwind v4's translate-y-* utilities set the modern `translate`
+   property, NOT `transform` — it must be listed explicitly or the slide
+   snaps instead of animating. backdrop-filter is listed because Chrome
+   doesn't attenuate it with opacity; animating the blur itself lets the
+   frost dissolve with the fade. Exit mirrors enter exactly — same duration,
+   same curve — with visibility flipping only after the fade completes. */
+.float-enter {
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+.float-exit {
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    translate 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    backdrop-filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 480ms;
+}
+
+/* ---------------------------------------------------------------------
+   Booking modal
+   Runs each time the wrapper flips from display:none to flex.
+   --------------------------------------------------------------------- */
+@keyframes modal-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.modal-backdrop-in {
+  animation: modal-backdrop-in 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modal-panel-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-panel-in {
+  animation: modal-panel-in 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ---------------------------------------------------------------------
@@ -205,33 +590,34 @@ h1, h2, h3, h4, h5, h6 {
 }
 .marquee-track {
   display: inline-flex;
-  animation: marquee 30s linear infinite;
+  animation: marquee 40s linear infinite;
   white-space: nowrap;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
 }
 
 /* ---------------------------------------------------------------------
-   Service-area Leaflet map
+   Service-area Leaflet map — light skin
    --------------------------------------------------------------------- */
 .leaflet-container {
-  background: var(--color-brand-charcoal);
+  background: var(--color-jd-cream);
   font-family: var(--font-sans);
 }
-/* Strip the default white box off divIcon markers (2-class specificity beats CDN). */
 .leaflet-div-icon.map-pin {
   background: transparent;
   border: 0;
 }
 
-/* Glowing location dot with a pulsing ring + hover lift. */
 .map-dot {
   position: relative;
   display: block;
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #3bd15a;
+  background: var(--color-jd-gold);
   border: 2px solid #ffffff;
-  box-shadow: 0 0 14px 5px rgba(59, 209, 90, 0.5);
+  box-shadow: 0 0 0 1px rgba(28, 74, 42, 0.25), 0 0 14px 4px rgba(196, 154, 53, 0.4);
   cursor: pointer;
   transition: transform 200ms ease, box-shadow 200ms ease;
 }
@@ -240,73 +626,69 @@ h1, h2, h3, h4, h5, h6 {
   position: absolute;
   inset: -5px;
   border-radius: 9999px;
-  border: 2px solid rgba(59, 209, 90, 0.55);
+  border: 2px solid rgba(196, 154, 53, 0.55);
   animation: map-pulse 2.4s ease-out infinite;
 }
 .map-dot:hover {
   transform: scale(1.3);
-  box-shadow: 0 0 22px 9px rgba(59, 209, 90, 0.85);
+  box-shadow: 0 0 0 1px rgba(28, 74, 42, 0.3), 0 0 22px 8px rgba(196, 154, 53, 0.7);
 }
 @keyframes map-pulse {
   0% { transform: scale(0.5); opacity: 0.85; }
   100% { transform: scale(2); opacity: 0; }
 }
 
-/* Service-area zone: soft green glow + subtle hover fill. */
 .svc-zone {
-  filter: drop-shadow(0 0 6px rgba(59, 209, 90, 0.5));
+  filter: drop-shadow(0 0 6px rgba(196, 154, 53, 0.35));
   transition: fill-opacity 300ms ease;
 }
 .svc-zone:hover {
-  fill-opacity: 0.42;
+  fill-opacity: 0.3;
 }
 
-/* Branded tooltip. */
 .leaflet-tooltip.svc-tip {
-  background: var(--color-brand-charcoal);
-  color: var(--color-brand-gold);
-  border: 1px solid var(--color-brand-gold);
+  background: var(--color-jd-forest);
+  color: #ffffff;
+  border: 0;
   border-radius: 6px;
-  padding: 3px 9px;
+  padding: 4px 10px;
   font-family: var(--font-display);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 10px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  font-size: 11px;
+  box-shadow: 0 6px 18px rgba(28, 74, 42, 0.35);
 }
 .leaflet-tooltip.svc-tip::before {
   display: none;
 }
 
-/* Branded zoom controls. */
 .leaflet-control-zoom {
   border: 0 !important;
   margin: 0 14px 14px 0 !important;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 6px 18px rgba(28, 74, 42, 0.22) !important;
   border-radius: 8px !important;
   overflow: hidden;
 }
 .leaflet-control-zoom a {
-  background: var(--color-brand-charcoal);
-  color: var(--color-brand-gold);
-  border-bottom: 1px solid rgba(196, 154, 53, 0.2);
+  background: #ffffff;
+  color: var(--color-jd-forest);
+  border-bottom: 1px solid var(--color-jd-line);
   width: 34px;
   height: 34px;
   line-height: 34px;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 600;
   transition: background 150ms ease, color 150ms ease;
 }
 .leaflet-control-zoom a:hover {
-  background: var(--color-brand-gold);
-  color: var(--color-brand-green-dark);
+  background: var(--color-jd-gold);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .map-dot::after {
-    animation: none;
-  }
+  .map-dot::after { animation: none; }
+  .marquee-track { animation: none; }
+  .fade-up { opacity: 1; animation: none; }
 }
 
 /* Skip link */

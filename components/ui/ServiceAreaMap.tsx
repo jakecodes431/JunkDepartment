@@ -10,6 +10,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
+import clsx from "clsx";
 import { SERVICE_AREA } from "@/lib/constants";
 
 const LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
@@ -43,16 +44,27 @@ function loadLeaflet(): Promise<void> {
   return window.__leafletPromise;
 }
 
-export function ServiceAreaMap() {
+export function ServiceAreaMap({ portrait = false }: { portrait?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const [failed, setFailed] = useState(false);
 
+  // Portrait mode renders inside an external glass frame (service-area
+  // section), so it drops its own ring/shadow and the inline caption.
+  const aspect = portrait
+    ? "aspect-[4/5] rounded-[1.6rem]"
+    : "aspect-[4/3] sm:aspect-[16/9] card-radius";
+
   useEffect(() => {
     let cancelled = false;
+    const el = ref.current;
+    if (!el) return;
 
-    loadLeaflet()
-      .then(() => {
+    // Leaflet + map tiles are heavy — don't fetch anything until the map
+    // is within ~400px of the viewport.
+    const init = () =>
+      loadLeaflet()
+        .then(() => {
         if (cancelled || !ref.current || mapRef.current) return;
         const L = window.L;
 
@@ -65,6 +77,9 @@ export function ServiceAreaMap() {
           scrollWheelZoom: true,
           doubleClickZoom: true,
           touchZoom: true,
+          // One-finger drag on touch devices hijacks page scroll — disable
+          // it there (two-finger touchZoom still pans/zooms fine).
+          dragging: !L.Browser.mobile,
           attributionControl: false, // credit moves to a subtle caption below
         });
         mapRef.current = map;
@@ -111,8 +126,20 @@ export function ServiceAreaMap() {
       })
       .catch(() => !cancelled && setFailed(true));
 
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          init();
+        }
+      },
+      { rootMargin: "400px" }
+    );
+    io.observe(el);
+
     return () => {
       cancelled = true;
+      io.disconnect();
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -122,17 +149,17 @@ export function ServiceAreaMap() {
 
   if (failed) {
     return (
-      <div className="w-full aspect-[4/3] sm:aspect-[16/9] rounded-sm overflow-hidden bg-brand-charcoal border border-brand-ash flex items-center justify-center px-6">
+      <div className={clsx("w-full overflow-hidden bg-jd-cream border border-jd-line flex items-center justify-center px-6", aspect)}>
         <div className="text-center">
-          <MapPin size={40} className="mx-auto text-brand-gold" strokeWidth={1.5} aria-hidden />
-          <p className="mt-3 font-display font-black uppercase text-brand-cream text-lg tracking-tight">
+          <MapPin size={40} className="mx-auto text-jd-gold-ink" strokeWidth={1.5} aria-hidden />
+          <p className="mt-3 font-display font-semibold text-jd-forest text-lg tracking-tight">
             Map unavailable
           </p>
           <ul className="mt-4 flex flex-wrap justify-center gap-2 max-w-md">
             {SERVICE_AREA.cities.map((c) => (
               <li
                 key={c.name}
-                className="border border-brand-gold/50 text-brand-gold text-xs uppercase tracking-wider font-bold px-3 py-1 rounded-full"
+                className="border border-jd-line bg-white text-jd-forest text-xs font-medium px-3 py-1 rounded-full"
               >
                 {c.name}
               </li>
@@ -147,13 +174,20 @@ export function ServiceAreaMap() {
     <div className="group">
       <div
         ref={ref}
-        className="w-full aspect-[4/3] sm:aspect-[16/9] rounded-2xl overflow-hidden bg-brand-charcoal z-0 ring-1 ring-brand-gold/20 shadow-2xl shadow-black/50 transition-shadow duration-300 group-hover:ring-brand-gold/40"
+        className={clsx(
+          "w-full overflow-hidden bg-jd-cream z-0",
+          aspect,
+          !portrait &&
+            "ring-1 ring-jd-line card-shadow transition-shadow duration-300 group-hover:ring-jd-gold/40"
+        )}
         role="img"
-        aria-label="Live map of the Junk Dept. service area across the Illinois Fox Valley"
+        aria-label="Live map of the Junk Dept. service area across Fox Valley, Illinois"
       />
-      <p className="mt-2 text-right text-[10px] text-brand-mist/50">
-        Map data © OpenStreetMap contributors, © CARTO
-      </p>
+      {!portrait && (
+        <p className="mt-2 text-right text-[10px] text-jd-steel">
+          Map data © OpenStreetMap contributors, © CARTO
+        </p>
+      )}
     </div>
   );
 }

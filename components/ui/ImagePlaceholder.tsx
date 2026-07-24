@@ -27,8 +27,8 @@ export function ImagePlaceholder({
       role="img"
       aria-label={`Photo placeholder: ${label}`}
       className={clsx(
-        "relative w-full overflow-hidden rounded-sm",
-        "bg-brand-green-dark border-2 border-dashed border-brand-gold/40",
+        "relative w-full overflow-hidden card-radius",
+        "bg-jd-cream border-2 border-dashed border-jd-line",
         "flex flex-col items-center justify-center text-center px-4",
         aspect,
         className
@@ -37,25 +37,25 @@ export function ImagePlaceholder({
       {/* Faint grid texture so the empty frame reads as intentional */}
       <div
         aria-hidden
-        className="absolute inset-0 opacity-[0.05] pointer-events-none"
+        className="absolute inset-0 opacity-50 pointer-events-none"
         style={{
           backgroundImage:
-            "linear-gradient(var(--color-brand-gold) 1px, transparent 1px), linear-gradient(90deg, var(--color-brand-gold) 1px, transparent 1px)",
+            "linear-gradient(var(--color-jd-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-jd-line) 1px, transparent 1px)",
           backgroundSize: "24px 24px",
         }}
       />
       <Image
-        src="/logos/STACKED-GOLD.png"
+        src="/logos/STACKED-BLACK.png"
         alt=""
         aria-hidden
         width={120}
         height={120}
-        className="relative w-16 sm:w-20 h-auto opacity-80 select-none pointer-events-none"
+        className="relative w-14 sm:w-16 h-auto opacity-25 select-none pointer-events-none"
       />
-      <p className="relative mt-3 font-display font-black uppercase tracking-[0.18em] text-brand-cream text-sm sm:text-base">
+      <p className="relative mt-3 font-display font-semibold text-jd-forest text-sm sm:text-base">
         {label}
       </p>
-      <p className="relative mt-1 text-brand-mist text-[10px] sm:text-xs uppercase tracking-[0.2em]">
+      <p className="relative mt-1 text-jd-steel text-xs">
         {hint ?? "Photo coming soon"}
       </p>
     </div>

@@ -19,10 +19,10 @@ import {
 type Status = "idle" | "submitting" | "success" | "error";
 
 const inputBase =
-  "w-full bg-brand-charcoal border border-brand-ash text-brand-cream placeholder-brand-mist/60 px-4 py-3 min-h-[48px] text-base rounded-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 transition";
+  "w-full bg-white border border-jd-line text-jd-ink placeholder-jd-steel px-4 py-3 min-h-[48px] text-base rounded-lg focus:outline-none focus:border-jd-gold focus:ring-2 focus:ring-jd-gold/30 transition";
 
 const labelBase =
-  "block text-brand-gold uppercase tracking-[0.18em] text-xs font-bold mb-2";
+  "block text-jd-forest text-sm font-semibold mb-2";
 
 export function QuoteForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -76,23 +76,23 @@ export function QuoteForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-brand-green-dark border-l-4 border-brand-gold p-5 sm:p-8 rounded-sm">
+      <div className="bg-jd-gold-wash border border-jd-gold/40 p-6 sm:p-8 card-radius">
         <CheckCircle2
           size={40}
-          className="text-brand-gold sm:hidden"
+          className="text-jd-gold-ink sm:hidden"
           strokeWidth={1.5}
           aria-hidden
         />
         <CheckCircle2
           size={48}
-          className="text-brand-gold hidden sm:block"
+          className="text-jd-gold-ink hidden sm:block"
           strokeWidth={1.5}
           aria-hidden
         />
-        <h3 className="mt-4 font-display font-black uppercase text-brand-cream text-2xl sm:text-3xl tracking-tight">
+        <h3 className="mt-4 font-display font-semibold text-jd-forest text-2xl sm:text-3xl tracking-tight">
           Thanks{submittedName ? `, ${submittedName}` : ""}!
         </h3>
-        <p className="mt-2 text-brand-cream/80 text-sm sm:text-base">
+        <p className="mt-2 text-jd-slate text-sm sm:text-base">
           We&apos;ll be in touch within 24 hours to confirm your quote.
         </p>
       </div>
@@ -251,7 +251,7 @@ export function QuoteForm() {
         )}
       </button>
 
-      <p className="text-brand-mist text-xs text-center">
+      <p className="text-jd-steel text-xs text-center">
         We respect your privacy. Your info will never be shared.
       </p>
     </form>

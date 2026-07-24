@@ -17,9 +17,9 @@ type Status = "idle" | "submitting" | "success" | "error";
 const LEAD_URL = process.env.NEXT_PUBLIC_JOBBER_LEAD_URL;
 
 const inputBase =
-  "w-full bg-brand-charcoal border border-brand-ash text-brand-cream placeholder-brand-mist/60 px-4 py-3 min-h-[48px] text-base rounded-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/40 transition";
+  "w-full bg-white border border-jd-line text-jd-ink placeholder-jd-steel px-4 py-3 min-h-[48px] text-base rounded-lg focus:outline-none focus:border-jd-gold focus:ring-2 focus:ring-jd-gold/30 transition";
 const labelBase =
-  "block text-brand-gold uppercase tracking-[0.18em] text-xs font-bold mb-2";
+  "block text-jd-forest text-sm font-semibold mb-2";
 
 /** Today in YYYY-MM-DD, for the date input's min. */
 function todayISO() {
@@ -95,12 +95,12 @@ export function BookingForm() {
 
   if (status === "success") {
     return (
-      <div className="bg-brand-green-dark border-l-4 border-brand-gold p-5 sm:p-8 rounded-sm">
-        <CheckCircle2 size={48} className="text-brand-gold" strokeWidth={1.5} aria-hidden />
-        <h3 className="mt-4 font-display font-black uppercase text-brand-cream text-2xl sm:text-3xl tracking-tight">
+      <div className="bg-jd-gold-wash border border-jd-gold/40 p-6 sm:p-8 card-radius">
+        <CheckCircle2 size={48} className="text-jd-gold-ink" strokeWidth={1.5} aria-hidden />
+        <h3 className="mt-4 font-display font-semibold text-jd-forest text-2xl sm:text-3xl tracking-tight">
           You&apos;re booked{submittedName ? `, ${submittedName}` : ""}!
         </h3>
-        <p className="mt-2 text-brand-cream/80 text-sm sm:text-base">
+        <p className="mt-2 text-jd-slate text-sm sm:text-base">
           We&apos;ve got your request and your preferred window. We&apos;ll text you to confirm the
           exact time, and again when we&apos;re about 15 minutes out.
         </p>
@@ -148,9 +148,9 @@ export function BookingForm() {
       </div>
 
       {/* ---- Scheduling ---- */}
-      <div className="border-t border-brand-ash/40 pt-5">
-        <p className="flex items-center gap-2 text-brand-cream font-display font-bold uppercase tracking-wide text-sm mb-4">
-          <CalendarDays size={18} className="text-brand-gold" /> Pick Your Time
+      <div className="border-t border-jd-line pt-6">
+        <p className="flex items-center gap-2 text-jd-forest font-display font-semibold text-base mb-4">
+          <CalendarDays size={18} className="text-jd-gold-ink" /> Pick Your Time
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
           <div>
@@ -169,10 +169,10 @@ export function BookingForm() {
                     role="radio"
                     aria-checked={active}
                     onClick={() => setSlot(s)}
-                    className={`text-left px-4 py-2.5 rounded-sm border text-sm font-medium transition min-h-[44px] ${
+                    className={`text-left px-4 py-2.5 rounded-lg border text-sm font-medium transition min-h-[44px] ${
                       active
-                        ? "border-brand-gold bg-brand-gold text-brand-green-dark"
-                        : "border-brand-ash bg-brand-charcoal text-brand-cream hover:border-brand-gold/60"
+                        ? "border-jd-gold bg-jd-gold text-white"
+                        : "border-jd-line bg-white text-jd-ink hover:border-jd-gold"
                     }`}
                   >
                     {s}
@@ -188,7 +188,7 @@ export function BookingForm() {
       <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
 
       {errorMsg && (
-        <div role="alert" className="flex items-start gap-3 bg-amber-950/40 border border-amber-600/50 text-amber-200 text-sm p-4 rounded-sm">
+        <div role="alert" className="flex items-start gap-3 bg-amber-50 border border-amber-300 text-amber-800 text-sm p-4 rounded-lg">
           <AlertTriangle size={20} className="flex-shrink-0 mt-0.5" />
           <p>{errorMsg}</p>
         </div>
@@ -202,7 +202,7 @@ export function BookingForm() {
         )}
       </button>
 
-      <p className="text-brand-mist text-xs text-center">
+      <p className="text-jd-steel text-xs text-center">
         No payment required to book. We confirm your firm price before we start.
       </p>
     </form>

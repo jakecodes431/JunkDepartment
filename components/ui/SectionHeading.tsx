@@ -4,7 +4,8 @@ type Props = {
   eyebrow?: string;
   title: string;
   centered?: boolean;
-  light?: boolean;
+  /** Render light type for placement on a navy / photo background. */
+  onDark?: boolean;
   className?: string;
 };
 
@@ -12,7 +13,7 @@ export function SectionHeading({
   eyebrow,
   title,
   centered = false,
-  light = false,
+  onDark = false,
   className,
 }: Props) {
   return (
@@ -24,15 +25,21 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <p className="text-brand-gold font-display font-black uppercase tracking-[0.25em] sm:tracking-[0.3em] text-[10px] sm:text-xs mb-3 sm:mb-4">
+        <p
+          className={clsx(
+            "eyebrow-rule font-display font-semibold uppercase tracking-[0.18em] text-xs sm:text-sm",
+            centered && "is-centered",
+            onDark ? "text-jd-gold-light" : "text-jd-gold-ink"
+          )}
+        >
           {eyebrow}
         </p>
       )}
       <h2
         className={clsx(
-          "font-display font-black uppercase leading-[0.95] tracking-tight",
-          "text-3xl sm:text-4xl md:text-5xl lg:text-6xl",
-          light ? "text-brand-green-dark" : "text-brand-cream"
+          "font-display font-semibold tracking-tight leading-[1.12]",
+          "mt-4 text-[clamp(1.75rem,1.1rem+3.2vw,2.8rem)]",
+          onDark ? "text-white" : "text-jd-forest"
         )}
       >
         {title}

@@ -1,17 +1,18 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import { BookingModalProvider } from "@/components/ui/BookingModal";
+import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { SITE } from "@/lib/constants";
 
-// Inter stands in for SF Pro Display (Apple's proprietary face can't be embedded
-// on a commercial site). Near-identical geometric-humanist sans; heavy weights
-// carry the display/headline role.
-const inter = Inter({
-  variable: "--font-inter",
+// Poppins carries the whole site: 300 for body copy, 600 for headings and
+// buttons. One family, two weights — same as the reference design.
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -51,19 +52,22 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen flex flex-col bg-brand-charcoal text-brand-cream antialiased">
+    <html lang="en" className={poppins.variable}>
+      <body className="min-h-screen flex flex-col bg-white text-jd-ink antialiased">
         <a
           href="#main"
           className="sr-only focus:not-sr-only fixed top-2 left-2 z-[200] btn-primary text-xs"
         >
           Skip to content
         </a>
-        <Navbar />
-        <main id="main" className="flex-1">
-          {children}
-        </main>
-        <Footer />
+        <BookingModalProvider>
+          <Navbar />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <MobileActionBar />
+        </BookingModalProvider>
       </body>
     </html>
   );

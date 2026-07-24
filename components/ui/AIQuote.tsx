@@ -27,18 +27,18 @@ const STEPS = [
 
 export function AIQuote() {
   return (
-    <section className="relative bg-brand-green-dark bg-grain py-14 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
+    <section className="relative bg-jd-forest py-14 sm:py-20 lg:py-24 px-4 sm:px-6 overflow-hidden">
       <div className="relative max-w-6xl mx-auto">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 border border-brand-gold/60 text-brand-gold text-[10px] sm:text-xs font-display font-bold uppercase tracking-[0.25em] rounded-full">
+          <span className="inline-flex items-center gap-2 px-3 py-1 sm:px-4 sm:py-1.5 bg-white/10 border border-white/15 text-white text-[10px] sm:text-xs font-display font-semibold tracking-[0.25em] rounded-full">
             <Sparkles size={14} /> Powered by AI
           </span>
-          <h2 className="mt-5 font-display font-black uppercase text-brand-cream leading-[0.95] tracking-tight text-3xl sm:text-5xl md:text-6xl">
+          <h2 className="mt-5 font-display font-semibold text-white leading-[1.12] tracking-tight text-3xl sm:text-5xl md:text-6xl">
             Get a Quote in
             <br />
-            <span className="text-brand-gold">Less Than a Minute.</span>
+            <span className="text-jd-gold-light">Less Than a Minute.</span>
           </h2>
-          <p className="mt-5 mx-auto max-w-2xl text-brand-cream/80 text-base sm:text-lg leading-relaxed">
+          <p className="mt-5 mx-auto max-w-2xl text-white/75 text-base sm:text-lg leading-relaxed">
             No waiting on a callback. No salesman in your driveway. Just snap a
             photo, and our AI gives you an instant ballpark — so you know what to
             expect before we ever pull up.
@@ -50,16 +50,16 @@ export function AIQuote() {
             const Icon = step.icon;
             return (
               <div key={step.title} className="relative text-center">
-                <div className="mx-auto flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-brand-green border border-brand-gold/30">
-                  <Icon size={30} className="text-brand-gold" strokeWidth={1.5} />
+                <div className="mx-auto flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-white/10 border border-white/15">
+                  <Icon size={30} className="text-jd-gold-light" strokeWidth={1.5} />
                 </div>
-                <span className="mt-1 block font-display font-black text-brand-gold/40 text-sm tracking-[0.3em]">
+                <span className="mt-1 block font-display font-semibold text-jd-gold-light/60 text-sm tracking-[0.3em]">
                   0{i + 1}
                 </span>
-                <h3 className="mt-2 font-display font-black uppercase text-brand-cream text-xl sm:text-2xl tracking-tight">
+                <h3 className="mt-2 font-display font-semibold text-white text-xl sm:text-2xl tracking-tight">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-brand-cream/70 text-sm leading-relaxed max-w-xs mx-auto">
+                <p className="mt-2 text-white/70 text-sm leading-relaxed max-w-xs mx-auto">
                   {step.desc}
                 </p>
               </div>
@@ -74,7 +74,7 @@ export function AIQuote() {
           >
             Get My Instant Quote <ArrowRight size={18} />
           </Link>
-          <p className="mt-4 text-brand-mist text-xs max-w-md mx-auto">
+          <p className="mt-4 text-white/50 text-xs max-w-md mx-auto">
             Estimates are based on the photos and details you provide. Your final
             price is always verified on-site before any work begins.
           </p>

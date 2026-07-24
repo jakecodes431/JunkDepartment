@@ -1,9 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
-import { NAV_LINKS, SITE } from "@/lib/constants";
+import { MapPin, Clock, Phone, Mail } from "lucide-react";
+import { NAV_LINKS, SERVICES, SITE } from "@/lib/constants";
+import { BookCTA } from "@/components/ui/BookCTA";
 
-function FacebookIcon({ size = 20 }: { size?: number }) {
+function FacebookIcon({ size = 18 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -17,7 +18,7 @@ function FacebookIcon({ size = 20 }: { size?: number }) {
   );
 }
 
-function InstagramIcon({ size = 20 }: { size?: number }) {
+function InstagramIcon({ size = 18 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -37,126 +38,160 @@ function InstagramIcon({ size = 20 }: { size?: number }) {
   );
 }
 
+const socialClass =
+  "text-white/60 hover:text-jd-gold-light transition-colors inline-flex items-center justify-center w-11 h-11 rounded-full border border-white/15 hover:border-jd-gold";
+
 export function Footer() {
   return (
-    <>
-      <div className="footer-diagonal" aria-hidden />
-      <footer className="bg-brand-charcoal pt-12 sm:pt-16 pb-6 sm:pb-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 sm:gap-12 pb-10 sm:pb-12 border-b border-brand-ash text-center md:text-left">
-            {/* Col 1: Logo + tagline + social */}
-            <div className="flex flex-col items-center md:items-start">
-              <Image
-                src="/logos/STACKED-GOLD.png"
-                alt="Junk Dept."
-                width={120}
-                height={120}
-                className="h-24 sm:h-28 w-auto"
-              />
-              <p className="mt-4 text-brand-mist text-sm leading-relaxed max-w-xs">
-                Fast, reliable junk removal — {SITE.city}&apos;s most trusted hauling
-                crew. Licensed, insured, and ready when you are.
-              </p>
-              <div className="mt-5 sm:mt-6 flex items-center justify-center md:justify-start gap-2">
-                <a
-                  href={SITE.social.facebook}
-                  aria-label="Facebook"
-                  className="text-brand-mist hover:text-brand-gold transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <FacebookIcon size={20} />
-                </a>
-                <a
-                  href={SITE.social.instagram}
-                  aria-label="Instagram"
-                  className="text-brand-mist hover:text-brand-gold transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <InstagramIcon size={20} />
-                </a>
-                <a
-                  href={SITE.social.google}
-                  aria-label="Google Business Profile"
-                  className="text-brand-mist hover:text-brand-gold transition-colors p-2 min-h-[44px] min-w-[44px] flex items-center justify-center"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MapPin size={20} />
-                </a>
-              </div>
-            </div>
-
-            {/* Col 2: Quick Links */}
-            <div>
-              <h4 className="text-brand-gold font-display font-black uppercase tracking-[0.25em] text-xs mb-3 sm:mb-4">
-                Quick Links
-              </h4>
-              <ul className="space-y-1">
-                {NAV_LINKS.map((l) => (
-                  <li key={l.href}>
-                    <Link
-                      href={l.href}
-                      className="text-brand-cream/80 hover:text-brand-gold transition-colors text-sm inline-block py-2 min-h-[44px]"
-                    >
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Col 3: Contact */}
-            <div>
-              <h4 className="text-brand-gold font-display font-black uppercase tracking-[0.25em] text-xs mb-3 sm:mb-4">
-                Contact Us
-              </h4>
-              <p className="text-brand-cream text-sm">
-                <a
-                  href={`tel:${SITE.phone.replace(/[^0-9+]/g, "")}`}
-                  className="hover:text-brand-gold transition-colors inline-block py-1.5 min-h-[44px]"
-                >
-                  {SITE.phone}
-                </a>
-              </p>
-              <p className="text-brand-cream text-sm mt-1 break-words">
-                <a
-                  href={`mailto:${SITE.email}`}
-                  className="hover:text-brand-gold transition-colors inline-block py-1.5 min-h-[44px]"
-                >
-                  {SITE.email}
-                </a>
-              </p>
-              <p className="text-brand-mist text-xs mt-3">{SITE.serviceArea}</p>
-              <Link
-                href="/#book"
-                className="btn-primary mt-5 inline-flex text-xs min-h-[44px]"
-              >
-                Book a Pickup
-              </Link>
-            </div>
-          </div>
-
-          {/* Bottom bar */}
-          <div className="pt-5 sm:pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
-            <p className="text-brand-mist text-xs text-center">
-              © {new Date().getFullYear()} {SITE.name} All rights reserved.
+    <footer className="wash-dark text-white/75 pt-14 sm:pt-20 pb-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-8 pb-12">
+          {/* Col 1: Logo + blurb + social */}
+          <div>
+            <Image
+              src="/logos/JUNKDEPT-WHITE.png"
+              alt="Junk Dept."
+              width={200}
+              height={50}
+              className="h-9 w-auto"
+            />
+            <p className="mt-5 text-white/60 text-sm leading-relaxed max-w-xs">
+              Junk removal, cleanouts, and hauling for Fox Valley and the
+              southwest Chicago suburbs. Licensed, insured, and family-run.
             </p>
-            <p className="text-brand-mist text-xs text-center">
-              Built by{" "}
+            <div className="mt-6 flex items-center gap-2.5">
               <a
-                href="https://serviceflowpro.co"
+                href={SITE.social.facebook}
+                aria-label="Facebook"
+                className={socialClass}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand-gold hover:underline"
               >
-                SERVICEFLOWPRO
+                <FacebookIcon />
               </a>
-            </p>
+              <a
+                href={SITE.social.instagram}
+                aria-label="Instagram"
+                className={socialClass}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <InstagramIcon />
+              </a>
+              <a
+                href={SITE.social.google}
+                aria-label="Google Business Profile"
+                className={socialClass}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MapPin size={18} />
+              </a>
+            </div>
+          </div>
+
+          {/* Col 2: Services */}
+          <div>
+            <h3 className="text-white font-display font-semibold text-base mb-4">
+              Services
+            </h3>
+            <ul className="space-y-2.5">
+              {SERVICES.map((s) => (
+                <li key={s.name}>
+                  <Link
+                    href="/#services"
+                    className="inline-block py-1.5 text-white/60 hover:text-jd-gold-light transition-colors text-sm"
+                  >
+                    {s.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 3: Company */}
+          <div>
+            <h3 className="text-white font-display font-semibold text-base mb-4">
+              Company
+            </h3>
+            <ul className="space-y-2.5">
+              {NAV_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link
+                    href={l.href}
+                    className="inline-block py-1.5 text-white/60 hover:text-jd-gold-light transition-colors text-sm"
+                  >
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Col 4: Contact */}
+          <div>
+            <h3 className="text-white font-display font-semibold text-base mb-4">
+              Contact
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <a
+                  href={`tel:${SITE.phone.replace(/[^0-9+]/g, "")}`}
+                  className="inline-flex items-center gap-2.5 text-white/75 hover:text-jd-gold-light transition-colors"
+                >
+                  <Phone size={15} className="text-jd-gold-light shrink-0" aria-hidden />
+                  {SITE.phone}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`mailto:${SITE.email}`}
+                  className="inline-flex items-center gap-2.5 text-white/75 hover:text-jd-gold-light transition-colors break-all"
+                >
+                  <Mail size={15} className="text-jd-gold-light shrink-0" aria-hidden />
+                  {SITE.email}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5 text-white/60">
+                <MapPin size={15} className="text-jd-gold-light shrink-0 mt-0.5" aria-hidden />
+                <span>{SITE.serviceArea}</span>
+              </li>
+              <li className="flex items-start gap-2.5 text-white/60">
+                <Clock size={15} className="text-jd-gold-light shrink-0 mt-0.5" aria-hidden />
+                <span>
+                  {SITE.hours.map((h) => (
+                    <span key={h.day} className="block">
+                      {h.day}: {h.time}
+                    </span>
+                  ))}
+                </span>
+              </li>
+            </ul>
+            <BookCTA className="mt-6 text-sm w-full">
+              Get a Free Quote
+            </BookCTA>
           </div>
         </div>
-      </footer>
-    </>
+
+        {/* Bottom bar */}
+        <div className="gold-rule" aria-hidden />
+        <div className="pt-6 flex flex-col md:flex-row justify-between items-center gap-3">
+          <p className="text-white/45 text-xs text-center">
+            © {new Date().getFullYear()} {SITE.name} All rights reserved.
+          </p>
+          <p className="text-white/45 text-xs text-center">
+            Built by{" "}
+            <a
+              href="https://serviceflowpro.co"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-jd-gold-light hover:underline"
+            >
+              ServiceFlowPro
+            </a>
+          </p>
+        </div>
+      </div>
+    </footer>
   );
 }
