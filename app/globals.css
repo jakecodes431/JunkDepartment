@@ -89,6 +89,9 @@
 /* ---------------------------------------------------------------------
    Buttons — gold fill / forest / outline, 8px radius, sentence case
    --------------------------------------------------------------------- */
+/* Buttons — "Minimal Pill" family (button-lab variant C).
+   Rounded-full, flat fills, NO color change and NO shadow on hover:
+   the only effects are a 2px lift on hover and a press-down on click. */
 @layer components {
   .btn-primary {
     display: inline-flex;
@@ -100,25 +103,22 @@
     font-size: 1rem;
     line-height: 1.2;
     padding: 0.875rem 1.75rem;
-    border-radius: 8px;
+    border-radius: 9999px;
     background-color: var(--color-jd-gold);
-    border: 2px solid var(--color-jd-gold-dark);
+    border: none;
     /* Forest-DEEP on gold — the brand's original button pairing, 5.6:1.
        Plain --jd-forest is only 3.89:1 here, and white would be 2.6:1. */
     color: var(--color-jd-forest-deep);
-    transition:
-      background-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 480ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 200ms ease-out;
   }
   .btn-primary:hover {
-    background-color: var(--color-jd-gold-dark);
-    color: var(--color-jd-forest-deep);
     transform: translateY(-2px);
-    box-shadow: 0 10px 24px -8px rgba(196, 154, 53, 0.5);
+  }
+  .btn-primary:active {
+    transform: translateY(0) scale(0.98);
   }
 
-  /* Outlined gold — sits on photos and dark bands */
+  /* Outline on dark bands — white ghost pill */
   .btn-outline {
     display: inline-flex;
     align-items: center;
@@ -129,16 +129,17 @@
     font-size: 1rem;
     line-height: 1.2;
     padding: 0.875rem 1.75rem;
-    border-radius: 8px;
-    background-color: rgba(0, 0, 0, 0.5);
-    border: 2px solid var(--color-jd-gold);
+    border-radius: 9999px;
+    background-color: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
     color: #ffffff;
-    transition: background-color 200ms ease, transform 200ms ease;
+    transition: transform 200ms ease-out;
   }
   .btn-outline:hover {
-    background-color: var(--color-jd-gold);
-    color: var(--color-jd-forest-deep);
     transform: translateY(-2px);
+  }
+  .btn-outline:active {
+    transform: translateY(0) scale(0.98);
   }
 
   /* Solid forest — secondary action on light surfaces */
@@ -152,18 +153,20 @@
     font-size: 1rem;
     line-height: 1.2;
     padding: 0.875rem 1.75rem;
-    border-radius: 8px;
-    background-color: var(--color-jd-forest);
-    border: 2px solid var(--color-jd-forest);
+    border-radius: 9999px;
+    background-color: var(--color-jd-forest-deep);
+    border: none;
     color: #ffffff;
-    transition: background-color 200ms ease, transform 200ms ease;
+    transition: transform 200ms ease-out;
   }
   .btn-dark:hover {
-    background-color: var(--color-jd-forest-deep);
     transform: translateY(-2px);
   }
+  .btn-dark:active {
+    transform: translateY(0) scale(0.98);
+  }
 
-  /* Outlined forest — quiet action on light surfaces */
+  /* Ghost outline — quiet action on light surfaces */
   .btn-outline-dark {
     display: inline-flex;
     align-items: center;
@@ -174,17 +177,17 @@
     font-size: 1rem;
     line-height: 1.2;
     padding: 0.875rem 1.75rem;
-    border-radius: 8px;
+    border-radius: 9999px;
     background-color: transparent;
-    border: 2px solid var(--color-jd-forest);
+    border: 1.5px solid color-mix(in srgb, var(--color-jd-forest) 35%, transparent);
     color: var(--color-jd-forest);
-    transition: background-color 200ms ease, color 200ms ease,
-      transform 200ms ease;
+    transition: transform 200ms ease-out;
   }
   .btn-outline-dark:hover {
-    background-color: var(--color-jd-forest);
-    color: #ffffff;
     transform: translateY(-2px);
+  }
+  .btn-outline-dark:active {
+    transform: translateY(0) scale(0.98);
   }
 }
 
