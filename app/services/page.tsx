@@ -22,7 +22,7 @@ export default function ServicesPage() {
         eyebrow="What We Do"
         title="Full-Service Junk Removal"
         subtext="From single-item pickups to whole-property cleanouts — we've got the crew and the truck."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
+        breadcrumbs={[{ label: "Home", href: "/#top" }, { label: "Services" }]}
       />
 
       <TrustBar />

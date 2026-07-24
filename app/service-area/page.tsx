@@ -19,7 +19,7 @@ export default function ServiceAreaPage() {
         eyebrow="Where We Work"
         title="Our Service Area"
         subtext="Proudly serving Fox Valley and the southwest Chicago suburbs. If you're near one of these towns, we've got you covered."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Service Area" }]}
+        breadcrumbs={[{ label: "Home", href: "/#top" }, { label: "Service Area" }]}
       />
 
       <TrustBar />

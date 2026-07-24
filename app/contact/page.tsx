@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, Mail, Clock, MapPin } from "lucide-react";
+import { Phone, Mail, Clock, MapPin, ArrowRight } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
-import { QuoteForm } from "@/components/ui/QuoteForm";
+import { BookCTA } from "@/components/ui/BookCTA";
 import { TrustBar } from "@/components/ui/TrustBar";
 import { SITE, SERVICE_AREA_CITIES } from "@/lib/constants";
 
@@ -21,7 +21,7 @@ export default function ContactPage() {
         eyebrow="Get In Touch"
         title="Let's Haul It Away."
         subtext="Get a free, no-obligation quote in under 24 hours."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        breadcrumbs={[{ label: "Home", href: "/#top" }, { label: "Contact" }]}
       />
 
       <TrustBar />
@@ -34,11 +34,25 @@ export default function ContactPage() {
               Request a Quote
             </h2>
             <p className="mt-2 text-jd-slate text-sm">
-              Tell us what you need hauled — we&apos;ll be back in touch within 24
-              hours.
+              Tell us what you need hauled and pick a time that works — it
+              takes about a minute.
             </p>
-            <div className="mt-6 sm:mt-8">
-              <QuoteForm />
+            <div className="mt-8 sm:mt-10 text-center py-6 sm:py-10">
+              <p className="text-jd-slate text-sm sm:text-base leading-relaxed max-w-md mx-auto">
+                The booking form opens in a popup: describe the job, add a few
+                photos, and choose your window. No payment required to request
+                a quote.
+              </p>
+              <BookCTA className="mt-6 min-h-[52px] w-full sm:w-auto">
+                Open the Booking Form <ArrowRight size={17} />
+              </BookCTA>
+              <p className="mt-5 text-jd-steel text-sm">
+                Prefer to talk? Call or text{" "}
+                <a href={telHref} className="font-semibold text-jd-gold-ink">
+                  {SITE.phone}
+                </a>
+                .
+              </p>
             </div>
           </div>
 

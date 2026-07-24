@@ -16,7 +16,7 @@ export default function BookPage() {
         eyebrow="Book Online"
         title="Pick a Time. We Haul It."
         subtext="Choose a date and arrival window that works for you. No payment required to book."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Book" }]}
+        breadcrumbs={[{ label: "Home", href: "/#top" }, { label: "Book" }]}
       />
 
       <TrustBar />

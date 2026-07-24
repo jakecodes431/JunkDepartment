@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Clock, Sparkles, Recycle, Camera } from "lucide-react";
+import Image from "next/image";
+import { Clock, Sparkles, Recycle } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
 import { CTABanner } from "@/components/ui/CTABanner";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { TrustBar } from "@/components/ui/TrustBar";
 import { VALUES, TEAM, SITE } from "@/lib/constants";
 
@@ -21,7 +21,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Our Story"
         title="Local Crew. Serious Work."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About" }]}
+        breadcrumbs={[{ label: "Home", href: "/#top" }, { label: "About" }]}
       />
 
       <TrustBar />
@@ -42,10 +42,11 @@ export default function AboutPage() {
                 be a hassle.
               </p>
               <p>
-                We started as a small local operation — a truck, a crew, and a
-                commitment to showing up on time and doing the job right. Today,
-                we&apos;ve cleared hundreds of homes, garages, and businesses
-                across {SITE.city} and the surrounding area.
+                We&apos;re a small local operation — a truck, a crew, and a
+                commitment to showing up on time and doing the job right. From
+                single-item pickups to full demolition debris hauls, we treat
+                every job across {SITE.city} and the surrounding area like our
+                reputation depends on it.
               </p>
               <p>
                 We&apos;re licensed, insured, and serious about responsible
@@ -57,12 +58,15 @@ export default function AboutPage() {
           </div>
 
           <div className="order-first md:order-last">
-            <ImagePlaceholder
-              label="Truck & Crew Photo"
-              hint="Recommended: landscape shot of your team & truck"
-              aspect="aspect-[4/3]"
-              className="border border-jd-line/60 min-h-[16rem] sm:min-h-[24rem]"
-            />
+            <div className="relative aspect-[4/3] min-h-[16rem] sm:min-h-[24rem] card-radius overflow-hidden card-shadow border border-jd-line/60">
+              <Image
+                src="/images/jobs/tire-removal-job.jpeg"
+                alt="Junk Dept. equipment and a crate of collected tires on a commercial job"
+                fill
+                className="object-cover"
+                sizes="(min-width: 768px) 50vw, 100vw"
+              />
+            </div>
           </div>
         </div>
       </section>
@@ -114,7 +118,9 @@ export default function AboutPage() {
               key={i}
               className="card-radius card-shadow bg-white border border-jd-line/60 p-4 sm:p-6 card-radius text-center"
             >
-              {/* TODO: add remaining member photos to /public/images/team/ and set `photo` in lib/constants.ts */}
+              {/* Members without a photo get a clean initials medallion —
+                  drop real photos into /public/images/team/ and set `photo`
+                  in lib/constants.ts as they come in. */}
               {member.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -124,15 +130,14 @@ export default function AboutPage() {
                 />
               ) : (
                 <div
-                  role="img"
-                  aria-label={`Photo placeholder for ${member.name}`}
-                  className="mx-auto w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-jd-cream border-2 border-dashed border-jd-line flex flex-col items-center justify-center"
+                  aria-hidden
+                  className="medallion mx-auto w-24 h-24 sm:w-32 sm:h-32 font-display font-semibold text-2xl sm:text-3xl"
                 >
-                  <Camera size={28} className="text-jd-steel sm:hidden" strokeWidth={1.5} aria-hidden />
-                  <Camera size={34} className="text-jd-steel hidden sm:block" strokeWidth={1.5} aria-hidden />
-                  <span className="mt-1 text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-jd-steel">
-                    Add Photo
-                  </span>
+                  {member.name
+                    .split(" ")
+                    .map((n: string) => n[0])
+                    .slice(0, 2)
+                    .join("")}
                 </div>
               )}
               <h3 className="mt-4 sm:mt-5 font-display font-semibold text-jd-forest text-base sm:text-xl tracking-tight">

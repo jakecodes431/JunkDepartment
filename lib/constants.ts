@@ -149,12 +149,6 @@ export const JOBBER = {
   js: "https://d3ey4dbjkt2f6s.cloudfront.net/assets/static_link/work_request_embed_snippet.js",
 };
 
-/**
- * Every "Get a Quote" CTA points here — the on-page section holding the Jobber
- * embed, rather than routing away to a separate page.
- */
-export const BOOKING_URL = "/#book";
-
 export const TIERS = [
   {
     name: "Curbside",
@@ -489,40 +483,6 @@ export const TEAM = [
   { name: "Marek Olympia", role: "Hauler", photo: null },
 ];
 
-/**
- * FORMSPREE SETUP:
- * 1. Go to https://formspree.io and create a free account
- * 2. Create a new form and copy your Form ID
- * 3. Replace FORMSPREE_FORM_ID below with your ID
- * 4. Formspree free tier: 50 submissions/month — upgrade if needed
- */
-export const FORMSPREE_FORM_ID = "YOUR_FORM_ID_HERE";
-
-// Arrival windows offered by the on-site scheduler. The customer picks a date
-// (Mon–Sat) + one of these windows; the office confirms the exact time in Jobber.
-export const TIME_SLOTS = [
-  "8:00 AM – 10:00 AM",
-  "10:00 AM – 12:00 PM",
-  "12:00 PM – 2:00 PM",
-  "2:00 PM – 4:00 PM",
-  "4:00 PM – 6:00 PM",
-];
-
-export const SERVICE_TYPE_OPTIONS = [
-  "Furniture Removal",
-  "Appliance Hauling",
-  "Garage/Basement Cleanout",
-  "Construction Debris",
-  "Yard Waste",
-  "Commercial Cleanout",
-  "Other",
-];
-
-export const REFERRAL_SOURCE_OPTIONS = [
-  "Google",
-  "Facebook",
-  "Instagram",
-  "Referral",
-  "Drove by",
-  "Other",
-];
+// All quote/booking intake goes through the Jobber embed in the site-wide
+// booking modal — there are no separate site forms (the old Formspree quote
+// form and demo scheduler were removed before launch).

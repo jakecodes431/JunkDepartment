@@ -8,7 +8,7 @@ const SAFETY_ICONS = { ShieldCheck, HardHat, FileCheck } as const;
 
 /**
  * Three-tier offer (Curbside / Full-Service / Premium). Quote-based —
- * no prices until the pricing model exists. Every CTA points at BOOKING_URL.
+ * no prices until the pricing model exists. Every CTA opens the booking modal.
  */
 export function Tiers() {
   return (
