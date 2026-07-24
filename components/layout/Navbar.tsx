@@ -39,6 +39,9 @@ export function Navbar() {
   useEffect(() => {
     const el = pillRef.current;
     if (!el) return;
+    // Scrolling across the header↔pill handoff closes any open dropdown so
+    // the other bar never appears with its menu pre-expanded.
+    setMenuOpen(false);
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -58,17 +61,15 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Dropdown is an overlay, not a takeover — the page stays scrollable
+  // while it's open. Escape still closes it.
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, [menuOpen]);
 
   const isActive = (href: string) =>
@@ -134,6 +135,10 @@ export function Navbar() {
       id={id}
       className={clsx(
         "lg:hidden grid transition-[grid-template-rows,opacity] duration-300 ease-out",
+        // Light (in-flow header) variant paints its own surface — it overlays
+        // the page from an absolute wrapper instead of pushing content down.
+        !onDark &&
+          "bg-white border-b border-jd-line/60 shadow-[0_22px_34px_-22px_rgba(18,46,26,0.35)]",
         menuOpen
           ? "grid-rows-[1fr] opacity-100"
           : "grid-rows-[0fr] opacity-0 pointer-events-none"
@@ -239,7 +244,7 @@ export function Navbar() {
       </div>
 
       {/* ---- In-flow header: part of the landing page, scrolls away ---- */}
-      <header className="bg-white border-b border-jd-line/60">
+      <header className="relative bg-white border-b border-jd-line/60">
         <nav className="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
           <Link
             href="/#top"
@@ -270,7 +275,10 @@ export function Navbar() {
 
           {hamburger(false, "header-menu")}
         </nav>
-        {mobilePanel(false, "header-menu")}
+        {/* Dropdown overlays the page below the header — no layout shift */}
+        <div className="absolute top-full inset-x-0 z-40 lg:hidden">
+          {mobilePanel(false, "header-menu")}
+        </div>
       </header>
 
       {/* ---- Floating pill: appears after scrolling past the header ---- */}

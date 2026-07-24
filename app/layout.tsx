@@ -5,7 +5,6 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BookingModalProvider } from "@/components/ui/BookingModal";
 import { ScrollReveals } from "@/components/ui/ScrollReveals";
-import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { SITE } from "@/lib/constants";
 
 // Poppins carries the whole site: 300 for body copy, 600 for headings and
@@ -70,7 +69,6 @@ export default function RootLayout({
             {children}
           </main>
           <Footer />
-          <MobileActionBar />
         </BookingModalProvider>
       </body>
     </html>
