@@ -11,7 +11,7 @@ export const SITE = {
   address: "", // TODO client to fill
   city: "Fox Valley", // regional label — the crew covers multiple IL towns
   state: "IL",
-  url: "https://junkdept.com", // TODO client to fill — production URL
+  url: "https://getjunkdept.com",
   serviceArea: "Serving Fox Valley & Southwest Chicago Suburbs",
   hours: [
     { day: "Monday–Saturday", time: "7:00 AM – 7:00 PM" },

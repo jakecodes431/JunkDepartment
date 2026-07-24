@@ -162,13 +162,14 @@ From the owner discovery call (see
 - [ ] Submit one real test request end-to-end and confirm it lands in Patrick's
       Jobber inbox.
 - [ ] `FORMSPREE_FORM_ID` set (contact form is still DEMO MODE).
-- [ ] `SITE.url` — real production domain (currently `https://junkdept.com`).
+- [x] `SITE.url` — real production domain (`https://getjunkdept.com`).
 - [ ] `SITE.address` — empty.
 - [ ] `SITE.social` — Facebook / Instagram / Google links are placeholders.
-- [ ] Real photography: hero, "on the job", and three gallery slots still render
-      `ImagePlaceholder`. Team photos for the crew (only Patrick's is in
-      `public/images/team/`).
-- [ ] Verify the `STATS` numbers ("500+ loads", "5★") are true before publishing.
+- [x] Real photography: hero rotates real job photos, gallery has a before/after
+      slider + two job shots, about uses the demolition haul (all in
+      `public/images/jobs/`). Swap the hero for the truck render when final.
+- [x] `STATS` claims made defensible (free quotes / same-day / licensed /
+      family-owned) — restore volume and rating numbers once earned.
 - [ ] Lock CORS on the `jobber-lead` function to the production domain.
 - [ ] **Testimonials are empty.** `TESTIMONIALS` in `lib/constants.ts` ships as
       an empty array and the section renders labelled placeholder cards. Paste
