@@ -34,14 +34,39 @@ export function useBookingModal() {
 
 export function BookingModalProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [mountEmbed, setMountEmbed] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const restoreFocusRef = useRef<HTMLElement | null>(null);
+
+  // The Jobber embed (script + iframe) stays off the critical path: it
+  // mounts when the browser goes idle, or immediately on first open —
+  // whichever comes first. After that it stays mounted (single instance).
+  useEffect(() => {
+    if (mountEmbed) return;
+    const w = window as Window & {
+      requestIdleCallback?: (
+        cb: () => void,
+        opts?: { timeout: number }
+      ) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    const arm = () => setMountEmbed(true);
+    // Older iOS Safari has no requestIdleCallback — fall back to a timer.
+    const id = w.requestIdleCallback
+      ? w.requestIdleCallback(arm, { timeout: 4000 })
+      : window.setTimeout(arm, 2500);
+    return () => {
+      if (w.cancelIdleCallback) w.cancelIdleCallback(id);
+      else window.clearTimeout(id);
+    };
+  }, [mountEmbed]);
 
   const openBooking = useCallback(() => {
     restoreFocusRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    setMountEmbed(true);
     setOpen(true);
   }, []);
 
@@ -113,7 +138,7 @@ export function BookingModalProvider({ children }: { children: ReactNode }) {
           </div>
 
           <div className="px-5 sm:px-8 py-5 sm:py-6">
-            <JobberBooking />
+            {mountEmbed && <JobberBooking />}
             <p className="mt-5 pt-4 border-t border-jd-line/50 text-center text-jd-slate text-sm">
               Prefer to talk?{" "}
               <a

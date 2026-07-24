@@ -28,24 +28,31 @@ export function HeroRotator({
     return () => clearInterval(t);
   }, [images.length]);
 
+  // Only the visible frame and the upcoming one are mounted — phones never
+  // download all six photos up front.
+  const next = (current + 1) % images.length;
+
   return (
     <div className="relative aspect-[4/3] rounded-[1.6rem] overflow-hidden">
-      {images.map((img, idx) => (
-        <Image
-          key={img.src}
-          src={img.src}
-          alt={idx === current ? img.alt : ""}
-          aria-hidden={idx !== current}
-          fill
-          priority={idx === 0}
-          draggable={false}
-          className={clsx(
-            "object-cover transition-opacity duration-1000 ease-out",
-            idx === current ? "opacity-100" : "opacity-0"
-          )}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-      ))}
+      {images.map((img, idx) => {
+        if (idx !== current && idx !== next) return null;
+        return (
+          <Image
+            key={img.src}
+            src={img.src}
+            alt={idx === current ? img.alt : ""}
+            aria-hidden={idx !== current}
+            fill
+            priority={idx === 0}
+            draggable={false}
+            className={clsx(
+              "object-cover transition-opacity duration-1000 ease-out",
+              idx === current ? "opacity-100 kenburns-active" : "opacity-0"
+            )}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+          />
+        );
+      })}
     </div>
   );
 }

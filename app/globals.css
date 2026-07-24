@@ -485,16 +485,9 @@ html::-webkit-scrollbar-thumb:hover {
     radial-gradient(50rem 30rem at 90% 100%, rgba(196, 154, 53, 0.13), transparent 55%);
 }
 
-/* Scroll reveal — sections drift up as they enter the viewport.
-   Uses CSS scroll-driven animations (Chromium); browsers without
-   animation-timeline simply render content visible. */
-@supports (animation-timeline: view()) {
-  .reveal {
-    animation: fade-up 1ms cubic-bezier(0.22, 1, 0.36, 1) both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 45%;
-  }
-}
+/* Scroll reveals are GSAP-driven (components/ui/ScrollReveals.tsx) —
+   `.reveal` is a marker class with no CSS of its own, so content is fully
+   visible for no-JS visitors and reduced-motion users. */
 
 @media (prefers-reduced-motion: reduce) {
   .reveal,
@@ -523,27 +516,21 @@ html::-webkit-scrollbar-thumb:hover {
    The element carries float-enter while shown and float-exit while hidden;
    CSS uses the destination state's transition, so each direction gets its
    own timing. Visibility flips exactly when the exit fade completes. */
-/* NOTE: Tailwind v4's translate-y-* utilities set the modern `translate`
-   property, NOT `transform` — it must be listed explicitly or the slide
-   snaps instead of animating. backdrop-filter is listed because Chrome
-   doesn't attenuate it with opacity; animating the blur itself lets the
-   frost dissolve with the fade. Exit mirrors enter exactly — same duration,
-   same curve — with visibility flipping only after the fade completes. */
-.float-enter {
-  transition:
-    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    backdrop-filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s;
+/* Floating-pill show/hide is GSAP-driven (Navbar.tsx) — no CSS transition
+   classes needed. */
+
+/* Slow Ken Burns drift on the active hero rotator frame. */
+@keyframes kenburns {
+  from { scale: 1; }
+  to { scale: 1.07; }
 }
-.float-exit {
-  transition:
-    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    translate 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    backdrop-filter 480ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 480ms;
+.kenburns-active {
+  animation: kenburns 7s linear forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kenburns-active {
+    animation: none;
+  }
 }
 
 /* ---------------------------------------------------------------------

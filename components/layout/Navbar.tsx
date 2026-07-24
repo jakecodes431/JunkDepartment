@@ -11,11 +11,12 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X, Phone, MapPin, Clock, Star } from "lucide-react";
 import clsx from "clsx";
 import { NAV_LINKS, SITE } from "@/lib/constants";
 import { useBookingModal } from "@/components/ui/BookingModal";
+import { gsap } from "@/lib/motion";
 
 /*
  * Single show/hide threshold — the pill enters and exits at the exact same
@@ -30,7 +31,25 @@ export function Navbar() {
   const { openBooking } = useBookingModal();
   const [pill, setPill] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const pillRef = useRef<HTMLElement>(null);
   const telHref = `tel:${SITE.phone.replace(/[^0-9+]/g, "")}`;
+
+  // Pill show/hide is a GSAP tween — autoAlpha drives opacity + visibility
+  // together, so there's no CSS transition timing to keep in sync.
+  useEffect(() => {
+    const el = pillRef.current;
+    if (!el) return;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    gsap.to(el, {
+      autoAlpha: pill ? 1 : 0,
+      y: pill ? 0 : -16,
+      duration: reduce ? 0 : pill ? 0.48 : 0.24,
+      ease: pill ? "power3.out" : "power2.in",
+      overwrite: "auto",
+    });
+  }, [pill]);
 
   useEffect(() => {
     const onScroll = () => setPill(window.scrollY > PILL_AT);
@@ -185,14 +204,11 @@ export function Navbar() {
       {/* ---- Floating pill: appears after scrolling past the header ---- */}
       <div className="fixed top-[max(0.75rem,env(safe-area-inset-top))] sm:top-4 inset-x-3 sm:inset-x-6 z-50 pointer-events-none">
         <nav
+          ref={pillRef}
           aria-label="Floating navigation"
           aria-hidden={!pill}
-          className={clsx(
-            "glass-dark-solid max-w-5xl mx-auto h-14 sm:h-16 pl-5 pr-2.5 sm:pl-7 sm:pr-3 rounded-full flex items-center justify-between gap-4",
-            pill
-              ? "float-enter pointer-events-auto visible opacity-100 translate-y-0"
-              : "float-exit pointer-events-none invisible opacity-0 -translate-y-4"
-          )}
+          style={{ opacity: 0, visibility: "hidden", transform: "translateY(-16px)" }}
+          className="glass-dark-solid pointer-events-auto max-w-5xl mx-auto h-14 sm:h-16 pl-5 pr-2.5 sm:pl-7 sm:pr-3 rounded-full flex items-center justify-between gap-4"
         >
           <Link
             href="/#top"

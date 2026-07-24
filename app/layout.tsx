@@ -4,15 +4,18 @@ import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { BookingModalProvider } from "@/components/ui/BookingModal";
+import { ScrollReveals } from "@/components/ui/ScrollReveals";
 import { MobileActionBar } from "@/components/ui/MobileActionBar";
 import { SITE } from "@/lib/constants";
 
 // Poppins carries the whole site: 300 for body copy, 600 for headings and
 // buttons. One family, two weights — same as the reference design.
+// 400 (regular) is unused — body text is 300, UI labels 500/600, and the
+// standalone pages' small caps use 700. Fewer weights = less font payload.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["300", "500", "600", "700"],
   display: "swap",
 });
 
@@ -61,6 +64,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <BookingModalProvider>
+          <ScrollReveals />
           <Navbar />
           <main id="main" className="flex-1">
             {children}
