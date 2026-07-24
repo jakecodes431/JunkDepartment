@@ -399,21 +399,6 @@ export default function Home() {
           with us actually looks like.
         </p>
         <div className="mt-12 sm:mt-16 max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {/* Real before/after: furniture removal — drag the divider */}
-          <div className="reveal lift card-radius overflow-hidden card-shadow bg-white border border-jd-line/60 flex flex-col">
-            <BeforeAfterSlider
-              beforeSrc="/images/jobs/furniture-removal-before.jpeg"
-              beforeAlt="Room with a large glass desk before Junk Dept. furniture removal"
-              afterSrc="/images/jobs/furniture-removal-after.jpeg"
-              afterAlt="The same room completely cleared after Junk Dept. hauled the furniture"
-              className="flex-1 min-h-[240px]"
-              sizes="(min-width: 1024px) 33vw, 100vw"
-            />
-            <p className="px-5 py-4 font-display font-semibold text-jd-forest text-sm">
-              Furniture removal — drag to compare
-            </p>
-          </div>
-
           {/* Garage cleanout */}
           <div className="reveal lift card-radius overflow-hidden card-shadow bg-white border border-jd-line/60 flex flex-col">
             <div className="relative flex-1 min-h-[240px]">
@@ -427,6 +412,21 @@ export default function Home() {
             </div>
             <p className="px-5 py-4 font-display font-semibold text-jd-forest text-sm">
               Full garage cleanouts, wall to wall
+            </p>
+          </div>
+
+          {/* Real before/after: furniture removal — drag the divider (center) */}
+          <div className="reveal lift card-radius overflow-hidden card-shadow bg-white border border-jd-line/60 flex flex-col">
+            <BeforeAfterSlider
+              beforeSrc="/images/jobs/furniture-removal-before.jpeg"
+              beforeAlt="Room with a large glass desk before Junk Dept. furniture removal"
+              afterSrc="/images/jobs/furniture-removal-after.jpeg"
+              afterAlt="The same room completely cleared after Junk Dept. hauled the furniture"
+              className="flex-1 min-h-[240px]"
+              sizes="(min-width: 1024px) 33vw, 100vw"
+            />
+            <p className="px-5 py-4 font-display font-semibold text-jd-forest text-sm">
+              Furniture removal — drag to compare
             </p>
           </div>
 
