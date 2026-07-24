@@ -117,7 +117,7 @@ export function Navbar() {
       aria-expanded={menuOpen}
       aria-controls={controls}
       className={clsx(
-        "lg:hidden p-2 -mr-2 min-h-[44px] min-w-[44px] flex items-center justify-center",
+        "lg:hidden p-2 min-h-[44px] min-w-[44px] flex items-center justify-center",
         onDark ? "text-white" : "text-jd-forest"
       )}
       onClick={() => setMenuOpen((v) => !v)}
@@ -280,10 +280,7 @@ export function Navbar() {
           aria-label="Floating navigation"
           aria-hidden={!pill}
           style={{ opacity: 0, visibility: "hidden", transform: "translateY(-16px)" }}
-          className={clsx(
-            "glass-dark-solid pointer-events-auto max-w-5xl mx-auto overflow-hidden transition-[border-radius] duration-300 ease-out",
-            menuOpen ? "rounded-[1.35rem]" : "rounded-full"
-          )}
+          className="glass-dark-solid pointer-events-auto max-w-5xl mx-auto overflow-hidden rounded-[1.75rem] sm:rounded-[2rem]"
         >
           <div className="h-14 sm:h-16 pl-5 pr-2.5 sm:pl-7 sm:pr-3 flex items-center justify-between gap-4">
             <Link
